@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#0F0C29] text-gray-100 font-sans overflow-y-scroll;
+  }
+}
+
+/* Custom CSS Print Stylesheet */
+@media print {
+  html, body {
+    background: white !important;
+    color: black !important;
+  }
+  
+  /* Hide all wrappers except the brief card to print */
+  #root header,
+  #root main > *:not(#brief-card-to-print),
+  #root footer,
+  .no-print {
+    display: none !important;
+  }
+
+  #brief-card-to-print {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    background: white !important;
+    color: black !important;
+  }
+
+  #brief-card-to-print > div {
+    background: white !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: black !important;
+    padding: 0 !important;
+  }
+
+  /* Reset layout text colors to black for ink savings and readability */
+  h1, h2, h3, h4, p, span, div {
+    color: black !important;
+    background: transparent !important;
+  }
+
+  /* Hide custom background glows */
+  div[class*='bg-indigo-500/10'],
+  div[class*='bg-purple-500/10'] {
+    display: none !important;
+  }
+}
